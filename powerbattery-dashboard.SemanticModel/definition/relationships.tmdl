@@ -1,0 +1,5 @@
+relationship d30783b0-ca0e-440c-8240-c07ea6d5b8ee
+	joinOnDateBehavior: datePartOnly
+	fromColumn: All.Date
+	toColumn: LocalDateTable_a21b30dc-d3cc-430d-843c-5565d9f395c2.Date
+

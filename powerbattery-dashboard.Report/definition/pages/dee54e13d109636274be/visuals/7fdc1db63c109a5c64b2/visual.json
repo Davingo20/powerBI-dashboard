@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "7fdc1db63c109a5c64b2",
+  "position": {
+    "x": 15.966209081309398,
+    "y": 16.726504751847941,
+    "z": 1000,
+    "height": 69.947201689545935,
+    "width": 325.40654699049628,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Battery Report",
+                    "textStyle": {
+                      "fontFamily": "Candara",
+                      "fontSize": "36pt",
+                      "textDecoration": "underline"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

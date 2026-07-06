@@ -1,0 +1,103 @@
+table All
+	lineageTag: 508d5753-a214-4323-8422-2a75e1ba5221
+
+	measure Stock = SUM('All'[In Stock])
+		formatString: 0
+		lineageTag: f188a6f9-2927-4671-a33c-c3e8e4061c11
+
+	measure 'Total Sold' = SUM('All'[Quantity Sold])
+		formatString: 0
+		lineageTag: 1bb93c6c-efe3-4499-bd45-53c2571dc080
+
+	column Order
+		dataType: string
+		lineageTag: 9ca5fbb4-9410-43a9-8371-d68a6762b03d
+		summarizeBy: none
+		sourceColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7ac95f80-0a86-4531-809c-dcc585cac037
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: d30783b0-ca0e-440c-8240-c07ea6d5b8ee
+			defaultHierarchy: LocalDateTable_a21b30dc-d3cc-430d-843c-5565d9f395c2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Month
+		dataType: string
+		lineageTag: e9b8d0e1-11c6-42c3-a48b-61ed5ed9e19b
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 67896691-2cee-45a3-8311-ff357985dac4
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Model
+		dataType: string
+		lineageTag: 1af0565b-12ed-4138-91c1-17d8fed34e31
+		summarizeBy: none
+		sourceColumn: Model
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'In Stock'
+		dataType: int64
+		formatString: 0
+		lineageTag: 34240d11-c623-4a0c-b30a-614c5763c81c
+		summarizeBy: sum
+		sourceColumn: In Stock
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantity Sold'
+		dataType: int64
+		formatString: 0
+		lineageTag: c49601b6-6ace-4b0b-af75-7c4ad089777b
+		summarizeBy: sum
+		sourceColumn: Quantity Sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales
+		dataType: double
+		lineageTag: 961acf01-3ec8-4154-be94-8f8d12f573cc
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition All = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Reali\Downloads\BatteriesData (1).xlsx"), null, true),
+				    All_Sheet = Source{[Item="All",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(All_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Order", type text}, {"Date", type date}, {"Month", type text}, {"Year", Int64.Type}, {"Model", type text}, {"In Stock", Int64.Type}, {"Quantity Sold", Int64.Type}, {"Sales", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

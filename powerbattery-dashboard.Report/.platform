@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "powerbattery-dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c4a5436d-e541-44d7-bace-a94d2bea6529"
+  }
+}

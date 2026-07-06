@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "0f1b00bb157e055069d4",
+  "position": {
+    "x": 15.966209081309398,
+    "y": 110.2428722280887,
+    "z": 2000,
+    "height": 124.68848996832101,
+    "width": 183.23125659978882,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "All"
+                    }
+                  },
+                  "Property": "Total Sold"
+                }
+              },
+              "queryRef": "All.Total Sold",
+              "nativeQueryRef": "Total Sold"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "All"
+                  }
+                },
+                "Property": "Total Sold"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
